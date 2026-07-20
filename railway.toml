@@ -1,0 +1,11 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/v3/api-docs"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+
+[service]
+internalPort = 8080

@@ -1,0 +1,14 @@
+target/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.data/
+uploads/
+extracted/
+*.log
+apache-maven-*/
+.DS_Store
+.env
+*.class

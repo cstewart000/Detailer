@@ -1,0 +1,18 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DB_USER:${PGUSER:}}
+    password: ${DB_PASSWORD:${PGPASSWORD:}}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+detailer:
+  storage-dir: ${STORAGE_DIR:/data/uploads}
+  extract-dir: ${EXTRACT_DIR:/data/extracted}
+
+logging:
+  level:
+    com.detailer: INFO

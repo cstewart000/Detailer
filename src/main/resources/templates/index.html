@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Detailer</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+  <header class="hero">
+    <p class="brand">Detailer</p>
+    <h1>Find drawing details by tag</h1>
+    <p class="lede">Upload DWG, DXF, or PDF. Title blocks are stripped; details become attributed DXF.</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Upload</h2>
+      <form method="post" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".dwg,.dxf,.pdf" required/>
+        <button type="submit">Extract details</button>
+      </form>
+      <p class="flash ok" th:if="${message}" th:text="${message}"></p>
+      <p class="flash err" th:if="${error}" th:text="${error}"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Search</h2>
+      <form method="get" action="/">
+        <input type="search" name="q" th:value="${q}" placeholder="beam, bolt, page-1…"/>
+        <button type="submit">Search</button>
+      </form>
+      <ul class="results">
+        <li th:each="d : ${results}">
+          <strong th:text="${d.title}">title</strong>
+          <span class="meta" th:text="${d.source.originalName}">src</span>
+          <span class="tags" th:text="${#strings.listJoin(d.tags, ', ')}">tags</span>
+          <a th:href="@{'/api/v1/details/' + ${d.id} + '/download'}">Download DXF</a>
+        </li>
+      </ul>
+      <p th:if="${#lists.isEmpty(results)}" class="empty">No details yet — upload a drawing.</p>
+    </section>
+
+    <p class="api"><a href="/swagger-ui.html">OpenAPI docs</a></p>
+  </main>
+</body>
+</html>
